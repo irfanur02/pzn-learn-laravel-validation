@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 use App\Rules\Uppercase;
+use App\Rules\RegistrationRule;
 
 class ValidatorTest extends TestCase
 {
@@ -199,7 +200,7 @@ class ValidatorTest extends TestCase
 
         $rules = [
             'username' => ['required', 'email', 'max:100', new Uppercase()],
-            'password' => ['required', 'min:6', 'max:100']
+            'password' => ['required', 'min:6', 'max:100', new RegistrationRule()]
         ];
 
         $validator = Validator::make($data, $rules);
