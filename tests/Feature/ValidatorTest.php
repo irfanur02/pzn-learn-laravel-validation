@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\App;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Validation\Rules\In;
+use Illuminate\Validation\Rules\Password;
 use Tests\TestCase;
 use App\Rules\Uppercase;
 use App\Rules\RegistrationRule;
@@ -227,6 +229,28 @@ class ValidatorTest extends TestCase
                 }
             }],
             'password' => ['required', 'min:6', 'max:100', new RegistrationRule()]
+        ];
+
+        $validator = Validator::make($data, $rules);
+        self::assertNotNull($validator);
+
+        self::assertFalse($validator->passes());
+        self::assertTrue($validator->fails());
+
+        $message = $validator->getMessageBag();
+        Log::info($message->toJson(JSON_PRETTY_PRINT));
+    }
+
+    public function testValidatorRuleClasses()
+    {
+        $data = [
+            'username' => 'irfan@gmail.com',
+            'password' => 'irfan@gmail.com',
+        ];
+
+        $rules = [
+            'username' => new In(["Eko", "Budi", "Joke"]),
+            'password' => ["required", Password::min(6)->letters()->numbers()->symbols()]
         ];
 
         $validator = Validator::make($data, $rules);
