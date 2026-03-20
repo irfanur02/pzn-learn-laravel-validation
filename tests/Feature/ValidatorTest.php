@@ -77,7 +77,7 @@ class ValidatorTest extends TestCase
         }
     }
 
-    public function testValidatormultileRules()
+    public function testValidatorMultileRules()
     {
         $data = [
             'username' => 'irfan',
@@ -97,5 +97,34 @@ class ValidatorTest extends TestCase
 
         $message = $validator->getMessageBag();
         Log::info($message->toJson(JSON_PRETTY_PRINT));
+    }
+
+    public function testValidatorValidData()
+    {
+        $data = [
+            'username' => 'irfan@gmail.com',
+            'password' => 'rahasia',
+            'admin' => true,
+            'others' => 'xxx'
+        ];
+
+        $rules = [
+            'username' => 'required|email|max:100',
+            'password' => 'required|min:6|max:20'
+        ];
+
+        $validator = Validator::make($data, $rules);
+        self::assertNotNull($validator);
+
+        try {
+            // ini akan mengambil kolom-kolom yang menggunakan validation
+            // jika hanya ada 2 validation, maka hanya 2 data yang diambil semisal ada 5 data yang dikirm melalui form
+            $valid = $validator->validate();
+            Log::info(json_encode($valid, JSON_PRETTY_PRINT));
+        } catch (ValidationException $exception) {
+            self::assertNotNull($exception->validator);
+            $message = $exception->validator->errors();
+            Log::error($message->toJson(JSON_PRETTY_PRINT));
+        }
     }
 }
