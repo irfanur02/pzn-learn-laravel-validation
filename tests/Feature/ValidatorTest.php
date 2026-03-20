@@ -130,4 +130,33 @@ class ValidatorTest extends TestCase
             Log::error($message->toJson(JSON_PRETTY_PRINT));
         }
     }
+
+    public function testValidatorInlineMessage()
+    {
+        $data = [
+            'username' => 'irfan',
+            'password' => 'irfan'
+        ];
+
+        $rules = [
+            'username' => 'required|email|max:100',
+            'password' => ['required', 'min:6', 'max:100']
+        ];
+
+        $message = [
+            'required' => ':attribute harus diisi',
+            'email' => ':attribute harus format email',
+            'min' => ':attribute minimal :min karakter',
+            'max' => ':attribute minimal :max karakter',
+        ];
+
+        $validator = Validator::make($data, $rules, $message);
+        self::assertNotNull($validator);
+
+        self::assertFalse($validator->passes());
+        self::assertTrue($validator->fails());
+
+        $message = $validator->getMessageBag();
+        Log::info($message->toJson(JSON_PRETTY_PRINT));
+    }
 }
