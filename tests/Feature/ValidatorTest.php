@@ -6,6 +6,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\App;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
@@ -79,6 +80,8 @@ class ValidatorTest extends TestCase
 
     public function testValidatorMultileRules()
     {
+        App::setLocale("id");
+
         $data = [
             'username' => 'irfan',
             'password' => 'irfan'
