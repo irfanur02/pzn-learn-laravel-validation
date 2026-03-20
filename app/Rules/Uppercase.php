@@ -19,7 +19,12 @@ class Uppercase implements ValidationRule
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if ($value != strtoupper($value)) {
-            $fail("the $attribute must be UPPERCASE");
+            // ini mengarah ke folder lang\{locale}\validation
+            // buat rule dengan nama custom.uppercase
+            $fail("validation.custom.uppercase")->translate([
+                'attribute' => $attribute,
+                'value' => $value
+            ]);
         }
     }
 }
