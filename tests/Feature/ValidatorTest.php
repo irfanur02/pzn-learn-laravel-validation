@@ -288,4 +288,37 @@ class ValidatorTest extends TestCase
         $validator = Validator::make($data, $rules);
         self::assertTrue($validator->passes());
     }
+
+    public function testNestedIndexedArray()
+    {
+        $data = [
+            'name' => [
+                'first' => 'irfan',
+                'last' => 'nur',
+            ],
+            'address' => [
+                [
+                    'street' => 'jl.mangga',
+                    'city' => 'jakarta',
+                    'country' => 'indonesia',
+                ],
+                [
+                    'street' => 'jl.manggis',
+                    'city' => 'jakarta',
+                    'country' => 'indonesia',
+                ]
+            ]
+        ];
+
+        $rules = [
+            'name.first' => ['required', 'max:100'],
+            'name.last' => ['max:100'],
+            'address.*.street' => ['max:200'],
+            'address.*.city' => ['required', 'max:100'],
+            'address.*.country' => ['required', 'max:100'],
+        ];
+
+        $validator = Validator::make($data, $rules);
+        self::assertTrue($validator->passes());
+    }
 }
