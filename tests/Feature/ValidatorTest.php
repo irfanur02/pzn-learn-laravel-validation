@@ -212,4 +212,30 @@ class ValidatorTest extends TestCase
         $message = $validator->getMessageBag();
         Log::info($message->toJson(JSON_PRETTY_PRINT));
     }
+
+    public function testValidatorCustomFunctionRule()
+    {
+        $data = [
+            'username' => 'irfan@gmail.com',
+            'password' => 'irfan@gmail.com',
+        ];
+
+        $rules = [
+            'username' => ['required', 'email', 'max:100', function(string $attribute, string $value, \Closure $fail) {
+                if (strtoupper($value) != $value) {
+                    $fail("The field $attribute must be UPPERCASE");
+                }
+            }],
+            'password' => ['required', 'min:6', 'max:100', new RegistrationRule()]
+        ];
+
+        $validator = Validator::make($data, $rules);
+        self::assertNotNull($validator);
+
+        self::assertFalse($validator->passes());
+        self::assertTrue($validator->fails());
+
+        $message = $validator->getMessageBag();
+        Log::info($message->toJson(JSON_PRETTY_PRINT));
+    }
 }
