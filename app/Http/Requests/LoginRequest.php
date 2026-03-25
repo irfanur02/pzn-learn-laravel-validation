@@ -31,6 +31,7 @@ class LoginRequest extends FormRequest
         ];
     }
 
+    // fungsi untuk melakukan manipulasi sebelum dilakukan validasi
     protected function prepareForValidation(): void
     {
         $this->merge([
@@ -38,6 +39,7 @@ class LoginRequest extends FormRequest
         ]);
     }
 
+    // fungsi untuk melakukan manipulasi setelah dilakukan validasi
     protected function passedValidation(): void
     {
         $this->merge([
